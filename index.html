@@ -1,0 +1,151 @@
+<!-- Created by Akrom -->
+
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo App</title><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"><style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:sans-serif;
+background:linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.app{
+background:white;
+width:350px;
+padding:25px;
+border-radius:15px;
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#333;
+}
+
+.input-box{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.input-box input{
+flex:1;
+padding:12px;
+border-radius:8px;
+border:1px solid #ddd;
+font-size:16px;
+outline:none
+}
+.input-box input:focus{
+border:2px solid #667eea;
+
+}
+.input-box button{
+background:#667eea;
+border:none;
+color:white;
+padding:12px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.input-box button:hover{
+background:#5563d6;
+}
+
+ul{
+list-style:none;
+}
+
+li{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#f3f4f6;
+padding:12px;
+border-radius:8px;
+margin-bottom:10px;
+}
+
+.task{
+cursor:pointer;
+}
+
+.done{
+text-decoration:line-through;
+opacity:0.4;
+}
+
+.delete{
+background:#ef4444;
+border:none;
+color:white;
+padding:6px 10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.delete:hover{
+background:#dc2626;
+}
+
+</style></head><body><div class="app"><h1><i class="fa-solid fa-list-check"></i> Todo App</h1><div class="input-box"><input id="taskInput" placeholder="Write new task..."><button id="addBtn">
+<i class="fa-solid fa-plus"></i>
+</button></div><ul id="taskList"></ul></div><script>
+
+let input = document.getElementById("taskInput")
+let button = document.getElementById("addBtn")
+let list = document.getElementById("taskList")
+
+button.addEventListener("click", addTask)
+
+function addTask(){
+
+let text = input.value
+
+if(text === ""){
+return
+}
+
+let li = document.createElement("li")
+
+let span = document.createElement("span")
+span.textContent = text
+span.className = "task"
+
+span.addEventListener("click", function(){
+span.classList.toggle("done")
+})
+
+let delBtn = document.createElement("button")
+delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>'
+delBtn.className = "delete"
+
+delBtn.addEventListener("click", function(){
+li.remove()
+})
+
+li.appendChild(span)
+li.appendChild(delBtn)
+
+list.appendChild(li)
+
+input.value = ""
+
+}
+
+</script></body>
+</html>
